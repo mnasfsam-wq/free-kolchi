@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOSSLIM TUBE - ULTIMATE SYSTEM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body { background: #000; color: white; font-family: sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .main-card { background: #111; border: 1px solid #333; padding: 2rem; border-radius: 20px; text-align: center; width: 100%; max-width: 400px; box-shadow: 0 0 30px rgba(79, 70, 229, 0.2); }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 10px; border: 1px solid #444; background: #000; color: #fff; outline: none; }
+        .btn-boost { width: 100%; padding: 12px; border-radius: 10px; background: #4f46e5; color: white; font-weight: bold; border: none; cursor: pointer; transition: 0.3s; }
+        .btn-boost:hover { background: #4338ca; transform: scale(1.02); }
+        #adminPanel { display: none; position: fixed; inset: 0; background: #000; z-index: 1000; padding: 20px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+
+    <div id="adminPanel">
+        <h1 class="text-indigo-500 text-3xl font-bold mb-6">ADMIN DASHBOARD</h1>
+        <div class="grid gap-4">
+            <div class="bg-zinc-900 p-6 rounded-xl border border-zinc-800">
+                <p class="mb-4 text-gray-400">Add New Coupon</p>
+                <input id="newC" placeholder="Coupon Name">
+                <input id="newV" type="number" placeholder="Likes Amount">
+                <button onclick="addCoupon()" class="w-full bg-green-600 p-3 rounded font-bold">Add Coupon</button>
+            </div>
+            <button onclick="closeAdmin()" class="bg-red-600 p-3 rounded font-bold">Close Panel</button>
+        </div>
+    </div>
+
+    <div class="main-card">
+        <h1 class="text-3xl font-black mb-1">MOSSLIM<span class="text-indigo-500">TUBE</span></h1>
+        <p class="text-gray-500 text-sm mb-8">Official Boosting System</p>
+
+        <div id="loginSection">
+            <button onclick="startSystem()" class="w-full bg-white text-black font-bold py-3 rounded-xl mb-4 hover:bg-gray-200">
+                Login with Google
+            </button>
+        </div>
+
+        <form id="boostForm" style="display: none;">
+            <input type="text" id="pid" placeholder="PLAYER ID" required>
+            <input type="text" id="cc" placeholder="COUPON CODE" required>
+            <button type="submit" class="btn-boost">START BOOSTING</button>
+        </form>
+    </div>
+
+    <div onclick="adminLogin()" style="position: fixed; bottom: 0; right: 0; width: 40px; height: 40px; cursor: pointer; z-index: 500;"></div>
+
+    <script>
+        // داتابيز الكوبونات الأساسية
+        let coupons = {
+            "MOSSLIM-10K": 10000,
+            "ADMIN-99": 50000
+        };
+
+        // وظيفة تسجيل دخول وهمية
+        function startSystem() {
+            Swal.fire({
+                title: 'Authenticating...',
+                timer: 1000,
+                didOpen: () => Swal.showLoading()
+            }).then(() => {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('boostForm').style.display = 'block';
+                Swal.fire('Welcome!', 'Logged in as mnasfsam@gmail.com', 'success');
+            });
+        }
+
+        // تشغيل البوست
+        document.getElementById('boostForm').onsubmit = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('pid').value;
+            const code = document.getElementById('cc').value.toUpperCase();
+
+            if (coupons[code]) {
+                Swal.fire({
+                    title: 'Injecting Likes...',
+                    html: `Sending <b>${coupons[code]}</b> likes to ID: <b>${id}</b>`,
+                    timer: 3000,
+                    showConfirmButton: false,
+                    didOpen: () => Swal.showLoading()
+                }).then(() => {
+                    Swal.fire('Completed!', 'Likes have been sent successfully!', 'success');
+                });
+            } else {
+                Swal.fire('Error', 'This coupon is invalid!', 'error');
+            }
+        };
+
+        // دخول الأدمن السري
+        function adminLogin() {
+            Swal.fire({
+                title: 'Admin Access',
+                input: 'password',
+                inputPlaceholder: 'Enter Key',
+                showCancelButton: true
+            }).then((res) => {
+                if (res.value === "2025") {
+                    document.getElementById('adminPanel').style.display = 'block';
+                }
+            });
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        function addCoupon() {
+            const name = document.getElementById('newC').value.toUpperCase();
+            const val = document.getElementById('newV').value;
+            if(name && val) {
+                coupons[name] = parseInt(val);
+                Swal.fire('Success', 'New coupon added to the system!', 'success');
+            }
+        }
+    </script>
+</body>
+</html>
